@@ -120,7 +120,7 @@ model Installation {
 model Repository {
   id             String   @id @default(uuid())
   installationId String
-  githubRepoId   BigInt?
+  githubRepoId   BigInt
   owner          String
   name           String
   fullName       String // "owner/name"
@@ -130,7 +130,7 @@ model Repository {
   installation Installation @relation(fields: [installationId], references: [id], onDelete: Cascade)
   issues       Issue[]
 
-  @@unique([installationId, owner, name])
+  @@unique([installationId, githubRepoId])
   @@map("repositories")
 }
 
@@ -186,6 +186,7 @@ model Run {
   @@index([status])
   @@index([userId, createdAt])
   @@map("agent_runs")
+  @@index([issueId])
 }
 
 // Timeline of what happened. Insert only. Do not update rows.
