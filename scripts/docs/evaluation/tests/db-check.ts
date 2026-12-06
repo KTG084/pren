@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 import "dotenv/config";
-import { Prisma } from "../generated/prisma/client";
-import { prisma } from "../lib/prisma";
+import { Prisma } from "@/generated/prisma/client";
+import { prisma } from "@/lib/prisma";
 
 async function main() {
   const email = `db-check-${Date.now()}@example.com`;
